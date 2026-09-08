@@ -5,3 +5,14 @@ resource "azurerm_recovery_services_vault" "platform" {
   sku                 = "Standard"
   tags                = var.default_tags
 }
+
+resource "azurerm_backup_policy_vm" "daily" {
+  name                = "daily-vm-backup"
+  resource_group_name = azurerm_resource_group.platform.name
+  recovery_vault_name = azurerm_recovery_services_vault.platform.name
+
+  backup {
+    frequency = "Daily"
+    time      = "23:00"
+  }
+}
