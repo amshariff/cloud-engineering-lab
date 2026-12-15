@@ -20,5 +20,11 @@ variable "default_tags" {
     owner               = "platform-team"
     cost_centre         = "CC-4410"
     data_classification = "confidential"
+
+    variable "backup_retention_days" {
+  type    = number
+  default = 30
+}
+
   }
 }
